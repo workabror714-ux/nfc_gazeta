@@ -1,10 +1,16 @@
 @import "tailwindcss";
 
 :root {
-  --railway-navy: #003366;
-  --railway-navy-dark: #002244;
-  --railway-gold: #d4af37;
-  --railway-bg: #f4f6f9;
+  --railway-navy: #1E4468;
+  --railway-navy-dark: #163552;
+  --railway-blue: #2A5C8A;
+  --railway-gold: #C79A3C;
+  --railway-gold-deep: #9C7826;
+  --railway-bg: #F7F1E3;
+  --railway-card: #FFFCF5;
+  --railway-line: #E7DCC3;
+  --font-sans-fallback: Inter, Arial, Helvetica, sans-serif;
+  --font-serif-fallback: Georgia, "Times New Roman", serif;
 }
 
 * {
@@ -20,11 +26,8 @@ body {
   min-height: 100vh;
   margin: 0;
   background: var(--railway-bg);
-  color: #17212b;
-  font-family:
-    Arial,
-    Helvetica,
-    sans-serif;
+  color: #2B2620;
+  font-family: var(--font-sans, var(--font-sans-fallback));
   -webkit-font-smoothing: antialiased;
 }
 
@@ -41,10 +44,7 @@ a {
 }
 
 .font-serif {
-  font-family:
-    Georgia,
-    "Times New Roman",
-    serif;
+  font-family: var(--font-serif, var(--font-serif-fallback));
 }
 
 html.font-size-small {
@@ -76,7 +76,8 @@ html.theme-contrast body {
 html.theme-contrast .bg-white,
 html.theme-contrast .bg-slate-50,
 html.theme-contrast .bg-slate-100,
-html.theme-contrast .bg-\[\#F4F6F9\] {
+html.theme-contrast .bg-\[\#F7F1E3\],
+html.theme-contrast .bg-\[\#FFFCF5\] {
   background-color: #101010 !important;
   color: #fff !important;
 }
@@ -99,8 +100,87 @@ html.theme-contrast a {
   text-decoration-thickness: 2px;
 }
 
+/* Reading modes: paper (default, cream), white, night */
+html.mode-white {
+  --railway-bg: #ffffff;
+  --railway-card: #ffffff;
+  --railway-line: #e2e8f0;
+}
+
+html.mode-white body {
+  background: #ffffff;
+}
+
+html.mode-white .bg-\[\#F7F1E3\] {
+  background-color: #ffffff !important;
+}
+
+html.mode-white .bg-\[\#FFFCF5\] {
+  background-color: #ffffff !important;
+}
+
+html.mode-white .border-\[\#E7DCC3\] {
+  border-color: #e2e8f0 !important;
+}
+
+html.mode-night {
+  --railway-bg: #121821;
+  --railway-card: #1a2230;
+  --railway-line: #2b3446;
+  color-scheme: dark;
+}
+
+html.mode-night body {
+  background: #121821 !important;
+  color: #E6E9F0;
+}
+
+html.mode-night .bg-\[\#F7F1E3\],
+html.mode-night .bg-slate-50,
+html.mode-night .bg-slate-100 {
+  background-color: #121821 !important;
+}
+
+html.mode-night .bg-\[\#FFFCF5\],
+html.mode-night .bg-white {
+  background-color: #1a2230 !important;
+  color: #E6E9F0;
+}
+
+html.mode-night .border-\[\#E7DCC3\],
+html.mode-night .border-slate-200,
+html.mode-night .border-slate-100 {
+  border-color: #2b3446 !important;
+}
+
+html.mode-night .text-\[\#1E4468\] {
+  color: #E9C46A !important;
+}
+
+html.mode-night .text-slate-900,
+html.mode-night .text-slate-800,
+html.mode-night .text-slate-700 {
+  color: #E6E9F0 !important;
+}
+
+html.mode-night .text-slate-600,
+html.mode-night .text-slate-500 {
+  color: #9CA6B8 !important;
+}
+
+html.mode-night .text-\[\#2B2620\] {
+  color: #D8DCE6 !important;
+}
+
+html.mode-night .shadow-sm,
+html.mode-night .shadow-md,
+html.mode-night .shadow-xl,
+html.mode-night .shadow-2xl {
+  box-shadow: none !important;
+}
+
 .custom-scrollbar {
-  scrollbar-color: #003366 #dbe3ea;
+  scrollbar-color: #1E4468 #E7DCC3;
   scrollbar-width: thin;
 }
 
@@ -110,24 +190,302 @@ html.theme-contrast a {
 }
 
 .custom-scrollbar::-webkit-scrollbar-track {
-  background: #dbe3ea;
+  background: #E7DCC3;
 }
 
 .custom-scrollbar::-webkit-scrollbar-thumb {
   border-radius: 999px;
-  background: #003366;
+  background: #1E4468;
 }
 
 .issue-reader:fullscreen {
-  background: #e2e8f0;
+  background: #F7F1E3;
 }
 
-.issue-reader:fullscreen > div:nth-child(2) {
+.issue-reader:fullscreen .issue-stage-grid {
   min-height: calc(100vh - 118px);
 }
 
-.issue-reader:fullscreen > div:nth-child(2) > div:last-child > div {
+.issue-reader:fullscreen .issue-stage-book {
   height: calc(100vh - 118px) !important;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.hero-train-banner {
+  position: relative;
+  min-height: 360px;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 1.25rem;
+  border-bottom: 4px solid #C79A3C;
+  background: #102f4b;
+  box-shadow: 0 24px 55px rgba(13, 39, 62, 0.26);
+}
+
+.hero-train-banner__photo {
+  position: absolute;
+  inset: -4%;
+  z-index: -5;
+  width: 108%;
+  height: 108%;
+  object-fit: cover;
+  object-position: 60% center;
+  filter: saturate(1.08) contrast(1.04);
+  transform-origin: 62% 64%;
+  will-change: transform;
+  animation: heroTrainCamera 5.6s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate;
+}
+
+.hero-train-banner__shade {
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  background:
+    linear-gradient(90deg, rgba(7, 25, 42, 0.93) 0%, rgba(10, 35, 58, 0.79) 34%, rgba(14, 47, 75, 0.32) 58%, rgba(10, 33, 54, 0.06) 78%),
+    linear-gradient(180deg, rgba(9, 29, 48, 0.08) 48%, rgba(7, 23, 39, 0.56) 100%);
+}
+
+.hero-train-banner__vignette {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  box-shadow: inset 0 0 90px rgba(3, 18, 31, 0.35);
+  pointer-events: none;
+}
+
+.hero-train-banner__speed-lines {
+  position: absolute;
+  right: -12%;
+  bottom: -8%;
+  z-index: -1;
+  width: 78%;
+  height: 48%;
+  opacity: 0.36;
+  background: repeating-linear-gradient(
+    102deg,
+    transparent 0 52px,
+    rgba(224, 243, 255, 0.15) 53px 55px,
+    transparent 56px 102px,
+    rgba(108, 191, 255, 0.3) 103px 106px
+  );
+  filter: blur(1.2px);
+  transform: skewX(-18deg);
+  will-change: transform;
+  animation: heroSpeedLines 0.72s linear infinite;
+}
+
+.hero-train-banner__rail-glow {
+  position: absolute;
+  right: -18%;
+  bottom: 7%;
+  z-index: -1;
+  width: 78%;
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, rgba(89, 183, 255, 0.2), rgba(233, 248, 255, 0.95), rgba(89, 183, 255, 0.28), transparent);
+  box-shadow: 0 0 18px rgba(96, 189, 255, 0.72), 0 0 42px rgba(96, 189, 255, 0.36);
+  transform: rotate(-4deg);
+  will-change: transform, opacity;
+  animation: heroRailGlow 1.8s ease-in-out infinite;
+}
+
+.hero-train-banner__content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  min-height: 360px;
+  max-width: 650px;
+  flex-direction: column;
+  justify-content: center;
+  padding: 2rem 2rem 2.25rem;
+  color: #fff;
+}
+
+.hero-train-banner__tag {
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  gap: 0.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 999px;
+  background: rgba(199, 154, 60, 0.94);
+  padding: 0.42rem 0.78rem;
+  color: #173b5d;
+  font-size: 0.66rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
+  backdrop-filter: blur(10px);
+}
+
+.hero-train-banner__title {
+  margin-top: 1.2rem;
+  max-width: 610px;
+  font-family: var(--font-serif, var(--font-serif-fallback));
+  font-size: clamp(2rem, 4vw, 3.35rem);
+  font-weight: 900;
+  line-height: 1.04;
+  text-shadow: 0 4px 22px rgba(0, 0, 0, 0.34);
+}
+
+.hero-train-banner__subtitle {
+  margin-top: 0.9rem;
+  max-width: 560px;
+  color: rgba(241, 245, 249, 0.9);
+  font-size: clamp(0.92rem, 1.4vw, 1.06rem);
+  line-height: 1.65;
+  text-shadow: 0 2px 15px rgba(0, 0, 0, 0.34);
+}
+
+.hero-train-banner__train-label {
+  position: absolute;
+  right: 1.2rem;
+  top: 1.2rem;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 999px;
+  background: rgba(10, 34, 56, 0.58);
+  padding: 0.48rem 0.75rem;
+  color: rgba(255, 255, 255, 0.94);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+  backdrop-filter: blur(10px);
+}
+
+.hero-train-banner__train-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: #65c7ff;
+  box-shadow: 0 0 0 4px rgba(101, 199, 255, 0.16), 0 0 14px rgba(101, 199, 255, 0.85);
+  animation: heroTrainPulse 1.5s ease-in-out infinite;
+}
+
+@keyframes heroTrainCamera {
+  0% {
+    transform: translate3d(-1.8%, 0, 0) scale(1.075);
+  }
+  50% {
+    transform: translate3d(0.2%, -0.25%, 0) scale(1.095);
+  }
+  100% {
+    transform: translate3d(1.8%, 0.2%, 0) scale(1.085);
+  }
+}
+
+@keyframes heroSpeedLines {
+  from {
+    transform: translate3d(0, 0, 0) skewX(-18deg);
+  }
+  to {
+    transform: translate3d(-116px, 0, 0) skewX(-18deg);
+  }
+}
+
+@keyframes heroRailGlow {
+  0%, 100% {
+    opacity: 0.35;
+    transform: translateX(5%) rotate(-4deg) scaleX(0.86);
+  }
+  50% {
+    opacity: 1;
+    transform: translateX(-7%) rotate(-4deg) scaleX(1.08);
+  }
+}
+
+@keyframes heroTrainPulse {
+  0%, 100% {
+    opacity: 0.55;
+    transform: scale(0.88);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+@media (max-width: 760px) {
+  .hero-train-banner {
+    min-height: 430px;
+  }
+
+  .hero-train-banner__photo {
+    inset: -3%;
+    width: 106%;
+    height: 106%;
+    object-position: 66% center;
+  }
+
+  .hero-train-banner__shade {
+    background:
+      linear-gradient(180deg, rgba(8, 29, 48, 0.23) 0%, rgba(8, 29, 48, 0.42) 38%, rgba(6, 24, 41, 0.93) 100%),
+      linear-gradient(90deg, rgba(6, 24, 41, 0.44), transparent 72%);
+  }
+
+  .hero-train-banner__content {
+    min-height: 430px;
+    justify-content: flex-end;
+    padding: 1.25rem 1.25rem 1.6rem;
+  }
+
+  .hero-train-banner__title {
+    max-width: 95%;
+    font-size: clamp(1.8rem, 9vw, 2.65rem);
+  }
+
+  .hero-train-banner__subtitle {
+    max-width: 95%;
+    font-size: 0.9rem;
+    line-height: 1.55;
+  }
+
+  .hero-train-banner__train-label {
+    right: 0.85rem;
+    top: 0.85rem;
+    font-size: 0.64rem;
+  }
+
+  .hero-train-banner__speed-lines {
+    width: 105%;
+    height: 38%;
+  }
+}
+
+@keyframes carouselScroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.carousel-track {
+  animation: carouselScroll 32s linear infinite;
+}
+
+.carousel-track-wrap:hover .carousel-track {
+  animation-play-state: paused;
 }
 
 @media (prefers-reduced-motion: reduce) {
