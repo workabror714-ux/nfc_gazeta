@@ -35,20 +35,20 @@ export function ArticleCard({
 
   if (variant === "compact") {
     return (
-      <article className="group border-b border-slate-100 py-4 last:border-0">
-        <div className="mb-1.5 flex flex-wrap items-center gap-2 text-[10px] font-black uppercase tracking-wider text-[#C59B27]">
+      <article className="group hairline-bottom py-4 last:border-0">
+        <div className="mb-1.5 flex flex-wrap items-center gap-2 masthead-label">
           <span>{category}</span>
-          <span className="text-slate-300">•</span>
-          <span className="text-slate-500">
+          <span className="text-[var(--gz-ink)]/25">•</span>
+          <span className="normal-case tracking-normal text-[var(--gz-ink-soft)]">
             {article.issue_year}-yil, {article.issue_number}-son
           </span>
         </div>
-        <h3 className="font-serif text-sm font-bold leading-snug text-[#003366] transition group-hover:text-[#004080]">
+        <h3 className="font-display text-sm font-bold leading-snug text-[var(--gz-ink)] transition group-hover:text-[var(--gz-bronze)]">
           <Link href={`/maqola/${article.id}`}>
             {article.title}
           </Link>
         </h3>
-        <div className="mt-2 flex items-center gap-3 text-[10px] text-slate-400">
+        <div className="mt-2 flex items-center gap-3 text-[10px] text-[var(--gz-ink-soft)]/70">
           {date ? <span>{date}</span> : null}
           <span>{readingMinutes} daqiqa</span>
         </div>
@@ -58,36 +58,36 @@ export function ArticleCard({
 
   if (variant === "horizontal") {
     return (
-      <article className="group overflow-hidden rounded-2xl border border-slate-200 border-t-4 border-t-[#D4AF37] bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-lg sm:flex">
+      <article className="paper-card group overflow-hidden rounded-sm transition hover:-translate-y-0.5 sm:flex">
         <Link
           aria-label={article.title}
-          className="relative block h-52 overflow-hidden bg-slate-100 sm:h-auto sm:w-2/5"
+          className="relative block h-52 overflow-hidden bg-[var(--gz-paper-warm)] sm:h-auto sm:w-2/5"
           href={`/maqola/${article.id}`}
         >
           {article.main_image ? (
             <img
               alt={article.title}
-              className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+              className="h-full w-full object-cover grayscale transition duration-500 group-hover:scale-105 group-hover:grayscale-0"
               loading="lazy"
               src={article.main_image}
             />
           ) : (
-            <div className="grid h-full min-h-48 place-items-center bg-gradient-to-br from-[#E9EEF4] to-[#F8FAFC] font-serif text-sm font-black tracking-[0.14em] text-[#003366]/45">
+            <div className="font-display grid h-full min-h-48 place-items-center text-sm font-black tracking-[0.14em] text-[var(--gz-ink)]/30">
               TEMIRYO‘LCHI
             </div>
           )}
-          <span className="absolute left-3 top-3 rounded-md bg-[#003366] px-2.5 py-1 text-[10px] font-bold text-white shadow">
+          <span className="paper-panel absolute left-3 top-3 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-[var(--gz-ink)]">
             {category}
           </span>
         </Link>
 
         <div className="flex min-w-0 flex-1 flex-col justify-between p-5">
           <div>
-            <div className="mb-2 flex flex-wrap items-center gap-3 text-[10px] text-slate-500">
+            <div className="masthead-label mb-2 flex flex-wrap items-center gap-3 normal-case tracking-normal">
               {date ? (
                 <span className="inline-flex items-center gap-1">
                   <Icon
-                    className="text-[#D4AF37]"
+                    className="text-[var(--gz-bronze)]"
                     name="calendar"
                     size={14}
                   />
@@ -97,25 +97,25 @@ export function ArticleCard({
               <span>{readingMinutes} daqiqa o‘qish</span>
             </div>
 
-            <h3 className="font-serif text-lg font-bold leading-snug text-[#003366] transition group-hover:text-[#004080]">
+            <h3 className="font-display text-lg font-bold leading-snug text-[var(--gz-ink)] transition group-hover:text-[var(--gz-bronze)]">
               <Link href={`/maqola/${article.id}`}>
                 {article.title}
               </Link>
             </h3>
 
             {article.summary ? (
-              <p className="mt-2 line-clamp-3 text-sm leading-6 text-slate-600">
+              <p className="font-body-serif mt-2 line-clamp-3 text-sm leading-6 text-[var(--gz-ink-soft)]">
                 {article.summary}
               </p>
             ) : null}
           </div>
 
-          <div className="mt-5 flex items-center justify-between gap-3 border-t border-slate-100 pt-4 text-xs">
-            <span className="truncate text-slate-500">
+          <div className="editorial-rule mt-5 flex items-center justify-between gap-3 pt-4 text-xs">
+            <span className="truncate text-[var(--gz-ink-soft)]">
               {article.author || "Tahririyat"}
             </span>
             <Link
-              className="inline-flex shrink-0 items-center gap-1 font-bold text-[#003366] transition hover:text-[#D4AF37]"
+              className="inline-flex shrink-0 items-center gap-1 font-bold text-[var(--gz-ink)] transition hover:text-[var(--gz-bronze)]"
               href={`/maqola/${article.id}`}
             >
               O‘qish
@@ -128,35 +128,35 @@ export function ArticleCard({
   }
 
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-xl">
+    <article className="paper-card group flex h-full flex-col overflow-hidden rounded-sm transition duration-200 hover:-translate-y-1">
       <Link
         aria-label={article.title}
-        className="relative block aspect-[16/10] overflow-hidden bg-slate-100"
+        className="relative block aspect-[16/10] overflow-hidden bg-[var(--gz-paper-warm)]"
         href={`/maqola/${article.id}`}
       >
         {article.main_image ? (
           <img
             alt={article.title}
-            className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+            className="h-full w-full object-cover grayscale transition duration-500 group-hover:scale-105 group-hover:grayscale-0"
             loading="lazy"
             src={article.main_image}
           />
         ) : (
-          <div className="grid h-full place-items-center bg-gradient-to-br from-[#E7EDF3] to-[#F8FAFC] font-serif text-xs font-black tracking-[0.15em] text-[#003366]/45">
+          <div className="font-display grid h-full place-items-center text-xs font-black tracking-[0.15em] text-[var(--gz-ink)]/30">
             TEMIRYO‘LCHI
           </div>
         )}
-        <span className="absolute left-3 top-3 rounded-md bg-[#003366] px-2.5 py-1 text-[10px] font-bold text-white shadow">
+        <span className="paper-panel absolute left-3 top-3 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-[var(--gz-ink)]">
           {category}
         </span>
       </Link>
 
       <div className="flex flex-1 flex-col p-5">
-        <div className="mb-2 flex flex-wrap items-center gap-3 text-[10px] text-slate-500">
+        <div className="masthead-label mb-2 flex flex-wrap items-center gap-3 normal-case tracking-normal">
           {date ? (
             <span className="inline-flex items-center gap-1">
               <Icon
-                className="text-[#D4AF37]"
+                className="text-[var(--gz-bronze)]"
                 name="calendar"
                 size={14}
               />
@@ -166,24 +166,24 @@ export function ArticleCard({
           <span>{readingMinutes} daq.</span>
         </div>
 
-        <h3 className="font-serif text-lg font-bold leading-snug text-[#003366] transition group-hover:text-[#004080]">
+        <h3 className="font-display text-lg font-bold leading-snug text-[var(--gz-ink)] transition group-hover:text-[var(--gz-bronze)]">
           <Link href={`/maqola/${article.id}`}>
             {article.title}
           </Link>
         </h3>
 
         {article.summary ? (
-          <p className="mt-2 line-clamp-3 text-sm leading-6 text-slate-600">
+          <p className="font-body-serif mt-2 line-clamp-3 text-sm leading-6 text-[var(--gz-ink-soft)]">
             {article.summary}
           </p>
         ) : null}
 
-        <div className="mt-auto flex items-center justify-between gap-3 border-t border-slate-100 pt-4 text-xs">
-          <span className="truncate text-slate-500">
+        <div className="editorial-rule mt-auto flex items-center justify-between gap-3 pt-4 text-xs">
+          <span className="truncate text-[var(--gz-ink-soft)]">
             {article.author || "Tahririyat"}
           </span>
           <Link
-            className="inline-flex shrink-0 items-center gap-1 font-bold text-[#003366] transition hover:text-[#D4AF37]"
+            className="inline-flex shrink-0 items-center gap-1 font-bold text-[var(--gz-ink)] transition hover:text-[var(--gz-bronze)]"
             href={`/maqola/${article.id}`}
           >
             Batafsil
